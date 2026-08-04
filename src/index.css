@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand Colors ─────────────────────────────── */
+  --color-brand-bg: #05070D;
+  --color-brand-card: #0E1623;
+  --color-brand-card2: #111927;
+  --color-brand-blue: #2563EB;
+  --color-brand-sky: #38BDF8;
+  --color-brand-border: rgba(255, 255, 255, 0.08);
+
+  /* ── Chakra Blue (no purple) ───────────────────── */
+  --color-chakra-50: #eff9ff;
+  --color-chakra-100: #d8f0fe;
+  --color-chakra-200: #b0e0fd;
+  --color-chakra-300: #7dc8fb;
+  --color-chakra-400: #38bdf8;
+  --color-chakra-500: #0ea5e9;
+  --color-chakra-600: #2563eb;
+  --color-chakra-700: #1d4ed8;
+  --color-chakra-800: #1e3a8a;
+  --color-chakra-900: #172554;
+
+  /* ── Dark Palette ─────────────────────────────── */
+  --color-dark-950: #05070D;
+  --color-dark-900: #080e1a;
+  --color-dark-800: #0E1623;
+  --color-dark-700: #111927;
+  --color-dark-600: #162030;
+  --color-dark-500: #1e2d45;
+
+  /* ── Element Colors ────────────────────────────── */
+  --color-fire-400: #fb923c;
+  --color-fire-500: #f97316;
+  --color-fire-600: #ea580c;
+  --color-lightning-400: #67e8f9;
+  --color-lightning-500: #22d3ee;
+  --color-lightning-600: #0891b2;
+  --color-water-400: #38bdf8;
+  --color-water-500: #0ea5e9;
+  --color-water-600: #0369a1;
+  --color-wind-400: #4ade80;
+  --color-wind-500: #22c55e;
+  --color-earth-400: #a16207;
+  --color-earth-500: #854d0e;
+
+  /* ── Typography ───────────────────────────────── */
+  --font-sans: 'Inter', 'Manrope', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Manrope', sans-serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', 'Manrope', system-ui, sans-serif;
+  background-color: #05070D;
+  color: #f0f9ff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Custom scrollbar ─────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* ── Glassmorphism ───────────────────────────────── */
+.glass {
+  background: rgba(8, 14, 26, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-card {
+  background: rgba(14, 22, 35, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(8, 14, 26, 0.92);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+/* ── Glow Effects (blue only, no purple) ─────────── */
+.glow-blue {
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.25),
+    0 0 24px rgba(37, 99, 235, 0.18),
+    0 0 60px rgba(14, 165, 233, 0.08);
+}
+
+.glow-blue-sm {
+  box-shadow:
+    0 0 0 1px rgba(37, 99, 235, 0.2),
+    0 0 12px rgba(56, 189, 248, 0.25);
+}
+
+.glow-fire {
+  box-shadow:
+    0 0 0 1px rgba(249, 115, 22, 0.2),
+    0 0 24px rgba(249, 115, 22, 0.3),
+    0 0 60px rgba(234, 88, 12, 0.12);
+}
+
+.glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.2),
+    0 0 24px rgba(34, 211, 238, 0.25);
+}
+
+.text-glow {
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+}
+
+/* ── Canvas ──────────────────────────────────────── */
+canvas {
+  display: block;
+}
+
+/* ── Interactive ─────────────────────────────────── */
+button,
+[role="button"] {
+  user-select: none;
+}
+
+a,
+button {
+  transition: all 0.2s ease;
+}
+
+/* ── Focus ring ──────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ── Recognition page: no scroll ────────────────── */
+.recognition-page {
+  height: calc(100vh - 64px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Seal card flip/zoom ─────────────────────────── */
+.seal-card-img {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.seal-card:hover .seal-card-img {
+  transform: scale(1.08);
+}
+
+/* ── Scan animation for recognition ─────────────── */
+@keyframes scan-line {
+  0% {
+    top: 0;
+    opacity: 0.8;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  animation: scan-line 2s linear infinite;
+}
+
+/* ── Pulse ring ──────────────────────────────────── */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
